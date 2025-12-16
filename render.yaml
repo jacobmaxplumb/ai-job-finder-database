@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: postgres-docker
+    env: docker
+    plan: starter
+    autoDeploy: true
+
+    # Render routes traffic to this port; Postgres listens on 5432
+    healthCheckPath: /
+    envVars:
+      - key: POSTGRES_DB
+        value: appdb
+      - key: POSTGRES_USER
+        value: appuser
+      - key: POSTGRES_PASSWORD
+        sync: false
+      - key: PGDATA
+        value: /var/lib/postgresql/data/pgdata
+
+    disk:
+      name: pgdata
+      mountPath: /var/lib/postgresql/data
+      sizeGB: 10
